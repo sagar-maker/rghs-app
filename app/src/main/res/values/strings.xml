@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RGHS</string>
+    <string name="school_name_bn">রামপুরহাট গার্লস হাই স্কুল</string>
+    <string name="school_name_en">Rampurhat Girls\' High School</string>
+    <string name="school_tagline_bn">অফিসিয়াল অ্যাপ • স্থাপিত ১৯০০</string>
+    <string name="school_status">Govt. Sponsored HS School • Birbhum</string>
+    <string name="school_helpline">7908092683</string>
+    <string name="school_email">rampurhatgirlshighschool@gmail.com</string>
+    <string name="school_maps_url">https://maps.app.goo.gl/E2kpgMUwPXXpMBm7A</string>
+    <string name="school_facebook_url">https://www.facebook.com/rampurhatgirlshighschool</string>
+    <string name="school_telegram_url">https://t.me/rghsnotice</string>
+    <string name="school_app_download_url">https://github.com/sagar-maker/rghs-app/releases/latest/download/RGHS-App.apk</string>
+    <string name="app_url">https://script.google.com/macros/s/AKfycbx3GBJSYiZhbnUPZzftFGQYXj50AEC6-dQodXdcT2UWb0xJhu5BCUk6R4gKpJ4I26nz9w/exec</string>
+
+    <string name="notification_channel_id">rghs_notifications</string>
+    <string name="notification_channel_name">স্কুল নোটিশ (School Notices)</string>
+    <string name="notification_channel_desc">বিদ্যালয়ের জরুরি নোটিশ ও আপডেট সরাসরি মোবাইলে পান।</string>
+    <string name="notification_default_title">নতুন নোটিশ — RGHS</string>
+
+    <string name="exit_confirm_toast">অ্যাপ বন্ধ করতে আবার ব্যাক বাটন চাপুন</string>
+    <string name="file_chooser_title">ফাইল বা ছবি নির্বাচন করুন</string>
+    <string name="no_file_app">ফাইল বা গ্যালারি অ্যাপ পাওয়া যায়নি</string>
+    <string name="no_dialer_app">ডায়ালার অ্যাপ পাওয়া যায়নি</string>
+    <string name="no_email_app">ইমেল অ্যাপ পাওয়া যায়নি</string>
+    <string name="no_app_for_link">লিংকটি খোলার মতো অ্যাপ পাওয়া যায়নি</string>
+    <string name="invalid_link">লিংকটি সঠিক নয়</string>
+    <string name="notif_permission_hint">জরুরি নোটিশ পেতে নোটিফিকেশন পারমিশন চালু করুন</string>
+    <string name="download_started">ডাউনলোড শুরু হয়েছে:</string>
+    <string name="download_failed">ডাউনলোড করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।</string>
+    <string name="loading_text">বিদ্যালয়ের পোর্টাল লোড হচ্ছে...</string>
+    <string name="offline_title">ইন্টারনেট সংযোগ নেই</string>
+    <string name="offline_subtitle">অনুগ্রহ করে আপনার মোবাইল ডেটা বা Wi-Fi চালু করে আবার চেষ্টা করুন। ইন্টারনেট ফিরে এলে অ্যাপ নিজে থেকেই লোড হবে।</string>
+    <string name="error_title">পৃষ্ঠাটি লোড করা যায়নি</string>
+    <string name="error_subtitle">সার্ভারে সাময়িক সমস্যা বা ধীরগতির ইন্টারনেটের কারণে পৃষ্ঠাটি খোলা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।</string>
+    <string name="retry_btn">আবার চেষ্টা করুন</string>
+    <string name="call_helpline_btn">হেল্পলাইনে কল করুন (7908092683)</string>
+    <string name="shortcut_call_short">হেল্পলাইন</string>
+    <string name="shortcut_call_long">হেল্পলাইনে কল করুন</string>
+    <string name="shortcut_map_short">লোকেশন</string>
+    <string name="shortcut_map_long">স্কুল লোকেশন (Maps)</string>
+    <string name="shortcut_telegram_short">টেলিগ্রাম</string>
+    <string name="shortcut_telegram_long">টেলিগ্রাম নোটিশ চ্যানেল</string>
+    <string name="shortcut_refresh_short">রিফ্রেশ</string>
+    <string name="shortcut_refresh_long">সর্বশেষ নোটিশ ও তথ্য দেখুন</string>
+    <string name="quick_menu_desc">দ্রুত মেনু</string>
+    <string name="print_job_name">RGHS_Document</string>
+    <string name="share_app_text">রামপুরহাট গার্লস হাই স্কুলের অফিসিয়াল অ্যান্ড্রয়েড অ্যাপ ডাউনলোড করুন এবং সব নোটিশ সরাসরি মোবাইলে পান:\nhttps://github.com/sagar-maker/rghs-app/releases/latest/download/RGHS-App.apk</string>
+</resources>

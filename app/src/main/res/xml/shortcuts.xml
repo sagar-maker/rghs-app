@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="refresh_portal"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_refresh"
+        android:shortcutShortLabel="@string/shortcut_refresh_short"
+        android:shortcutLongLabel="@string/shortcut_refresh_long">
+        <intent
+            android:action="com.rghs.rampurhat.ACTION_REFRESH"
+            android:targetPackage="com.rghs.rampurhat"
+            android:targetClass="com.rghs.rampurhat.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="call_helpline"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_call"
+        android:shortcutShortLabel="@string/shortcut_call_short"
+        android:shortcutLongLabel="@string/shortcut_call_long">
+        <intent
+            android:action="android.intent.action.DIAL"
+            android:data="tel:7908092683" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="school_location"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_map"
+        android:shortcutShortLabel="@string/shortcut_map_short"
+        android:shortcutLongLabel="@string/shortcut_map_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://maps.app.goo.gl/E2kpgMUwPXXpMBm7A" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="telegram_notices"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_telegram"
+        android:shortcutShortLabel="@string/shortcut_telegram_short"
+        android:shortcutLongLabel="@string/shortcut_telegram_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://t.me/rghsnotice" />
+    </shortcut>
+</shortcuts>

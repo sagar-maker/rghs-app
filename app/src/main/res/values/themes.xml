@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.RGHS" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/rghs_navy</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/rghs_emerald</item>
+        <item name="colorOnSecondary">@android:color/white</item>
+        <item name="colorTertiary">@color/rghs_amber</item>
+        <item name="android:windowBackground">@color/rghs_surface</item>
+        <item name="android:statusBarColor">@color/rghs_navy</item>
+        <item name="android:navigationBarColor">@color/rghs_surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="Theme.RGHS" parent="Base.Theme.RGHS" />
+
+    <style name="Theme.RGHS.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/rghs_navy</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/rghs_navy</item>
+        <item name="postSplashScreenTheme">@style/Theme.RGHS</item>
+    </style>
+
+    <style name="Theme.RGHS.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.RGHS.BottomSheet</item>
+    </style>
+
+    <style name="Widget.RGHS.BottomSheet" parent="Widget.Material3.BottomSheet">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.RGHS.TopRounded</item>
+        <item name="backgroundTint">@color/rghs_surface</item>
+    </style>
+
+    <style name="ShapeAppearance.RGHS.TopRounded" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">24dp</item>
+        <item name="cornerSizeTopRight">24dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+</resources>
