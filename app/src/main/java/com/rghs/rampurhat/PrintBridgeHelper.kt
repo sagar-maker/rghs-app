@@ -86,10 +86,10 @@ object PrintBridgeHelper {
             }
           }
 
-          function collectHeadStyles(doc) {
+          function collectAllStyles(doc) {
             var parts = [];
             try {
-              var nodes = doc.head ? doc.head.querySelectorAll('style, link[rel="stylesheet"]') : [];
+              var nodes = doc.querySelectorAll('style, link[rel="stylesheet"]');
               for (var i = 0; i < nodes.length; i++) {
                 parts.push(nodes[i].outerHTML);
               }
@@ -154,7 +154,13 @@ object PrintBridgeHelper {
               rcptClone.style.display = 'block';
               contentHtml = '<div class="portal-container" style="box-shadow:none;border:none;margin:0;padding:0;max-width:100%;width:100%;background:#fff;">' +
                 rcptClone.outerHTML + '</div>';
-              extraCss += '#receiptSection { display: block !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; margin: 0 !important; }';
+              extraCss += '#receiptSection { display: block !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; margin: 0 !important; padding: 18px 22px !important; border: 2px solid #000 !important; border-radius: 4px !important; page-break-inside: avoid !important; break-inside: avoid !important; }' +
+                '.receipt-header { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; justify-content: space-between !important; align-items: center !important; gap: 14px !important; border-bottom: 2px solid #1e293b !important; padding-bottom: 12px !important; margin-bottom: 16px !important; }' +
+                '.receipt-logo { width: 112px !important; height: 112px !important; border-radius: 50% !important; object-fit: cover !important; flex-shrink: 0 !important; }' +
+                '.receipt-photo { width: 96px !important; height: 116px !important; object-fit: cover !important; border: 2px solid #1e293b !important; border-radius: 4px !important; flex-shrink: 0 !important; }' +
+                '.receipt-table { width: 100% !important; border-collapse: collapse !important; font-size: 13px !important; margin-bottom: 16px !important; }' +
+                '.receipt-table th, .receipt-table td { border: 1px solid #cbd5e1 !important; padding: 7.5px 10px !important; text-align: left !important; }' +
+                '.receipt-table th { background: #e2e8f0 !important; width: 32% !important; color: #1e293b !important; font-weight: 700 !important; }';
             } else {
               var bodyClone = doc.body ? doc.body.cloneNode(true) : doc.createElement('body');
               if (doc.body) replaceCanvasesWithImages(doc, doc.body, bodyClone);
@@ -174,7 +180,7 @@ object PrintBridgeHelper {
               '<meta name="viewport" content="width=device-width, initial-scale=1.0">' +
               '<base href="' + baseUri.replace(/"/g, '&quot;') + '">' +
               '<title>' + jobTitle + '</title>' +
-              collectHeadStyles(doc) +
+              collectAllStyles(doc) +
               '<style>' + extraCss + '</style>' +
               '</head><body class="' + bodyClass + '">' +
               contentHtml +
