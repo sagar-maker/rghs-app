@@ -311,6 +311,7 @@ class MainActivity : AppCompatActivity() {
         PrintBridgeHelper.attach(wv) { html, jobTitle ->
             printHtmlDocument(html, jobTitle)
         }
+        UiPolishHelper.attach(wv)
     }
 
     private fun createWebViewClient(): WebViewClient = object : WebViewClient() {
@@ -421,6 +422,7 @@ class MainActivity : AppCompatActivity() {
         PrintBridgeHelper.attach(wv) { html, jobTitle ->
             printHtmlDocument(html, jobTitle)
         }
+        UiPolishHelper.attach(wv)
     }
 
     private fun createWebChromeClient(): WebChromeClient = object : WebChromeClient() {

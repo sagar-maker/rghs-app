@@ -148,20 +148,19 @@
         android:padding="32dp">
 
         <com.google.android.material.card.MaterialCardView
-            android:layout_width="112dp"
-            android:layout_height="112dp"
-            app:cardBackgroundColor="@color/rghs_surface"
-            app:cardCornerRadius="28dp"
-            app:cardElevation="12dp"
-            app:strokeColor="#40FFFFFF"
-            app:strokeWidth="1dp">
+            android:layout_width="116dp"
+            android:layout_height="116dp"
+            app:cardBackgroundColor="#0A1430"
+            app:cardCornerRadius="58dp"
+            app:cardElevation="14dp"
+            app:strokeColor="#66F5BE42"
+            app:strokeWidth="1.5dp">
 
             <ImageView
                 android:id="@+id/splashLogo"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:contentDescription="@string/app_name"
-                android:padding="6dp"
                 android:scaleType="fitCenter"
                 android:src="@mipmap/ic_launcher_round" />
         </com.google.android.material.card.MaterialCardView>
