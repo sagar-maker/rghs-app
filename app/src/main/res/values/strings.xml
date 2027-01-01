@@ -45,5 +45,6 @@
     <string name="shortcut_refresh_long">সর্বশেষ নোটিশ ও তথ্য দেখুন</string>
     <string name="quick_menu_desc">দ্রুত মেনু</string>
     <string name="print_job_name">RGHS_Document</string>
+    <string name="print_preparing">প্রিন্ট / PDF প্রিভিউ খোলা হচ্ছে...</string>
     <string name="share_app_text">রামপুরহাট গার্লস হাই স্কুলের অফিসিয়াল অ্যান্ড্রয়েড অ্যাপ ডাউনলোড করুন এবং সব নোটিশ সরাসরি মোবাইলে পান:\nhttps://github.com/sagar-maker/rghs-app/releases/latest/download/RGHS-App.apk</string>
 </resources>

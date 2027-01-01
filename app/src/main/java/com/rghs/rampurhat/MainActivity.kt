@@ -66,6 +66,7 @@ class MainActivity : AppCompatActivity() {
     private val mainHandler = Handler(Looper.getMainLooper())
 
     private var webView: WebView? = null
+    private var activePrintWebView: WebView? = null
     private var appUserAgent: String = ""
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
     private var cameraPhotoUri: Uri? = null
@@ -270,7 +271,6 @@ class MainActivity : AppCompatActivity() {
         val settings = wv.settings
         settings.javaScriptEnabled = true
         settings.domStorageEnabled = true
-        settings.databaseEnabled = true
         settings.loadWithOverviewMode = true
         settings.useWideViewPort = true
         settings.textZoom = 100
@@ -308,6 +308,9 @@ class MainActivity : AppCompatActivity() {
 
         wv.webViewClient = createWebViewClient()
         wv.webChromeClient = createWebChromeClient()
+        PrintBridgeHelper.attach(wv) { html, jobTitle ->
+            printHtmlDocument(html, jobTitle)
+        }
     }
 
     private fun createWebViewClient(): WebViewClient = object : WebViewClient() {
@@ -393,7 +396,6 @@ class MainActivity : AppCompatActivity() {
         wv.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
-            databaseEnabled = true
             loadWithOverviewMode = true
             useWideViewPort = true
             textZoom = 100
@@ -416,6 +418,9 @@ class MainActivity : AppCompatActivity() {
         }
         wv.webViewClient = createWebViewClient()
         wv.webChromeClient = createWebChromeClient()
+        PrintBridgeHelper.attach(wv) { html, jobTitle ->
+            printHtmlDocument(html, jobTitle)
+        }
     }
 
     private fun createWebChromeClient(): WebChromeClient = object : WebChromeClient() {
@@ -951,9 +956,93 @@ class MainActivity : AppCompatActivity() {
             val printManager = getSystemService(Context.PRINT_SERVICE) as PrintManager
             val jobName = "${getString(R.string.print_job_name)}_${System.currentTimeMillis()}"
             val adapter = wv.createPrintDocumentAdapter(jobName)
-            printManager.print(jobName, adapter, PrintAttributes.Builder().build())
+            val attrs = PrintAttributes.Builder()
+                .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+                .setColorMode(PrintAttributes.COLOR_MODE_COLOR)
+                .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
+                .build()
+            printManager.print(jobName, adapter, attrs)
         } catch (_: Exception) {
             Toast.makeText(this, "এই ডিভাইসে প্রিন্ট সুবিধা চালু করা যায়নি", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private fun printHtmlDocument(html: String, jobTitle: String) {
+        mainHandler.post {
+            if (isFinishing || isDestroyed) return@post
+            try {
+                Toast.makeText(this, R.string.print_preparing, Toast.LENGTH_SHORT).show()
+
+                // Clean up previous print WebView only when starting a new print job
+                activePrintWebView?.apply {
+                    stopLoading()
+                    destroy()
+                }
+
+                val printWv = WebView(this).apply {
+                    settings.javaScriptEnabled = false
+                    settings.domStorageEnabled = false
+                    settings.allowFileAccess = false
+                    settings.allowContentAccess = false
+                    settings.loadWithOverviewMode = true
+                    settings.useWideViewPort = true
+                    settings.textZoom = 100
+                    settings.cacheMode = WebSettings.LOAD_DEFAULT
+                    settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
+                    layout(0, 0, 1080, 1920)
+                }
+                activePrintWebView = printWv
+
+                val safeJobName = jobTitle
+                    .replace(Regex("[^a-zA-Z0-9_\\-]"), "_")
+                    .trim('_')
+                    .ifBlank { getString(R.string.print_job_name) }
+
+                var printLaunched = false
+                printWv.webViewClient = object : WebViewClient() {
+                    override fun onPageFinished(view: WebView?, url: String?) {
+                        if (printLaunched) return
+                        printLaunched = true
+                        mainHandler.postDelayed({
+                            if (isFinishing || isDestroyed || activePrintWebView !== printWv) {
+                                return@postDelayed
+                            }
+                            try {
+                                val printManager =
+                                    getSystemService(Context.PRINT_SERVICE) as PrintManager
+                                val adapter = printWv.createPrintDocumentAdapter(safeJobName)
+                                val attrs = PrintAttributes.Builder()
+                                    .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+                                    .setColorMode(PrintAttributes.COLOR_MODE_COLOR)
+                                    .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
+                                    .build()
+                                printManager.print(safeJobName, adapter, attrs)
+                            } catch (_: Exception) {
+                                Toast.makeText(
+                                    this@MainActivity,
+                                    "এই ডিভাইসে প্রিন্ট সুবিধা চালু করা যায়নি",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        }, 450L)
+                    }
+                }
+
+                printWv.loadDataWithBaseURL(
+                    "https://script.google.com/",
+                    html,
+                    "text/html",
+                    "UTF-8",
+                    null
+                )
+            } catch (_: Exception) {
+                Toast.makeText(
+                    this,
+                    "প্রিন্ট / PDF তৈরি করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
         }
     }
 
@@ -1104,6 +1193,11 @@ class MainActivity : AppCompatActivity() {
         }
         filePathCallback?.onReceiveValue(null)
         filePathCallback = null
+        activePrintWebView?.apply {
+            stopLoading()
+            destroy()
+        }
+        activePrintWebView = null
         webView?.apply {
             stopLoading()
             destroy()
